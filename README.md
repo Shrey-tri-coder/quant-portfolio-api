@@ -57,6 +57,12 @@ docker build -t quant-portfolio-api .
 docker run -p 8000:8000 quant-portfolio-api
 ```
 
+Tests run offline (market data is replaced by synthetic prices) and check the inverse-volatility weights, the ETL-to-API round trip, filters and the date-range validation:
+
+```bash
+pip install pytest httpx && pytest -q
+```
+
 If the scheduler fails to start with a timezone error, set `TZ` to an IANA name (e.g. `TZ=Asia/Kolkata`).
 
 ## Sample output
@@ -69,4 +75,5 @@ If the scheduler fails to start with a timezone error, set `TZ` to an IANA name 
 main.py       database models, ETL pipeline, scheduler and FastAPI app
 Dockerfile    python:3.10-slim image serving the app on port 8000
 docs/         sample metrics report
+tests/        offline API and ETL tests
 ```

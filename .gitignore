@@ -18,3 +18,5 @@ data/
 *.h5
 *.keras
 *.db
+.pytest_cache/
+quant_data.db
